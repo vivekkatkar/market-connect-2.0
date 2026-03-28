@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080a0f;
+  --surface: #0d1117;
+  --surface2: #161b24;
+  --surface3: #1c2333;
+  --border: rgba(255, 179, 0, 0.15);
+  --border-bright: rgba(255, 179, 0, 0.45);
+  --amber: #ffb300;
+  --amber-dim: rgba(255, 179, 0, 0.08);
+  --amber-glow: rgba(255, 179, 0, 0.25);
+  --red: #ff4444;
+  --green: #00e676;
+  --text: #e8eaf0;
+  --text-dim: #6b7280;
+  --text-muted: #374151;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* Grid noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,179,0,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,179,0,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Corner accent */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at top right, rgba(255,179,0,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}

@@ -1,0 +1,56 @@
+// Modern motion UI styles and animations
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes buttonPop {
+  0% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.app-container {
+  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.input-group input[type="text"] {
+  transition: box-shadow 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.input-group input[type="text"]:focus {
+  box-shadow: 0 0 0 3px #e3f0fd;
+}
+
+button {
+  transition: background 0.2s, box-shadow 0.25s cubic-bezier(0.23, 1, 0.32, 1), transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: buttonPop 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+}
+button:active {
+  transform: scale(0.97);
+}
+
+.place-card {
+  animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: box-shadow 0.25s cubic-bezier(0.23, 1, 0.32, 1), transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.place-card:hover {
+  box-shadow: 0 6px 24px rgba(26,115,232,0.10);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.send-all-btn {
+  animation: buttonPop 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+}

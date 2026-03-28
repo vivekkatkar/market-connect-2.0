@@ -3,6 +3,8 @@ import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({});
 export async function call_gemini(places) {
+  console.log("Calling gemini api");
+
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
     contents: `
