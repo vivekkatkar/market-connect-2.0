@@ -31,8 +31,34 @@ export default function Search(){
 
         {
             places.map((place, index) => (
-                <div key={index}> {place.displayName.text}</div>
+                <div  key={index}>
+                    <div> {place.displayName.text}</div>
+                    <div> {place.internationalPhoneNumber}</div>
+                    <div> {place.message}</div>
+                    <button onClick={async () => {
+                        const resp = await axios.post("http://localhost:3000/send-message", {
+                            phone : place.internationalPhoneNumber,
+                            message : place.message
+                        })
+                        console.log(resp);
+                        alert(`message sent to ${place.displayName.text}`);
+                    }}>Send Message</button>
+                </div>
             ))
+        }
+        { places.length > 0 && 
+            <div> 
+                <button onClick={ async () => {
+                    places.map(async (place, index) => {
+                         await axios.post("http://localhost:3000/send-message", {
+                            phone : place.internationalPhoneNumber,
+                            message : place.message
+                        })
+
+                        alert(`message sent to ${place.displayName.text}`);
+                    })
+                }}> Send all </button>
+            </div> 
         }
     </div>
 }
